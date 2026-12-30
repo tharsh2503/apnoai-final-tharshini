@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Purple Salon - For every ocassion</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+<style>
+
+:root {
+  --brand: #7A1C56;       /* Deep Purple */
+  --brand-dark: #D12472;  /* Pink */
+  --ink: #1C1917;         /* Dark Text */
+  --paper: #FFFBF5;
+  --muted: #78716C;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Segoe UI',Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;}
+nav{position:sticky;top:0;background:#fff;border-bottom:1px solid #e7e5e4;display:flex;justify-content:space-between;align-items:center;padding:14px 6%;z-index:10;flex-wrap:wrap;gap:8px;}
+.logo{font-weight:800;font-size:20px;color:var(--brand-dark);}
+nav ul{display:flex;gap:22px;list-style:none;flex-wrap:wrap;}
+nav a{text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;}
+nav a:hover{color:var(--brand);}
+@keyframes rise{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+.hero{padding:70px 6%;background:linear-gradient(135deg,var(--brand) 0%,var(--brand-dark) 100%);color:#fff;text-align:center;}
+.hero h1{font-size:40px;margin-bottom:12px;animation:rise .7s ease both;}
+.hero p{max-width:560px;margin:0 auto 26px;font-size:17px;opacity:.95;animation:rise .7s ease .15s both;}
+.btn{display:inline-block;background:#fff;color:var(--brand-dark);padding:12px 28px;border-radius:999px;font-weight:700;text-decoration:none;animation:rise .7s ease .3s both;}
+section{padding:60px 6%;}
+h2{font-size:28px;margin-bottom:8px;color:var(--brand-dark);}
+.sub{color:var(--muted);margin-bottom:28px;}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;}
+.card{background:#fff;border:1px solid #e7e5e4;border-radius:14px;padding:22px;transition:transform .2s,box-shadow .2s;}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,0,0,.08);}
+.card h3{margin-bottom:8px;font-size:18px;}
+.card p{font-size:14px;color:var(--muted);}
+.btn-small{display:inline-block;margin-top:12px;padding:8px 18px;background:var(--brand);color:#fff;border-radius:999px;text-decoration:none;font-size:13px;font-weight:700;}
+.quote{background:#fff;border-left:4px solid var(--brand);padding:18px 22px;border-radius:8px;margin-bottom:14px;font-style:italic;}
+.quote b{display:block;margin-top:8px;font-style:normal;font-size:13px;color:var(--muted);}
+.contact-box{background:#fff;border:1px solid #e7e5e4;border-radius:14px;padding:26px;}
+.whats-float{position:fixed;bottom:22px;right:22px;width:54px;height:54px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:20;transition:transform .2s;}
+.whats-float:hover{transform:scale(1.1);}
+footer{background:var(--ink);color:#d6d3d1;padding:34px 6%;text-align:center;font-size:13px;}
+footer a{color:#fdba74;}
+@media(max-width:640px){nav ul{gap:12px;}.hero h1{font-size:30px;}}
+.cards [data-aos] > .card{height:100%;}
+
+/* Contact Form Styling */
+.contact-form {
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  border: 1px solid #e7e5e4;
+  max-width: 650px;
+  margin: 30px auto;
+}
+
+.contact-form h3 {
+  color: #7a1c56;
+  margin-bottom: 20px;
+}
+
+.contact-form label {
+  display: block;
+  margin: 12px 0 5px;
+  font-weight: 600;
+}
+
+.contact-form input,
+.contact-form textarea,
+.contact-form select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: inherit;
+}
+
+.contact-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.contact-form button {
+  margin-top: 18px;
+  padding: 12px 25px;
+  background: #7a1c56;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.contact-form button:hover {
+  background: #d12472;
+}
+
+/* Hero section with large salon photo */
+.hero {
+  min-height: 550px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 20px;
+
+  background:
+    linear-gradient(
+      rgba(28, 25, 23, 0.60),
+      rgba(28, 25, 23, 0.60)
+    ),
+    url("https://images.pexels.com/photos/34865582/pexels-photo-34865582.jpeg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.hero h1 {
+  color: white;
+  font-size: 48px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  color: white;
+  font-size: 18px;
+  max-width: 600px;
+  margin: 0 auto 25px;
+}
+
+.hero a {
+  display: inline-block;
+  background: var(--brand);
+  color: white;
+  padding: 13px 28px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.hero a:hover {
+  background: var(--brand-dark);
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">THE PURPLE SALON</div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+
+    <h1>THE PURPLE SALON</h1>
+
+    <p>
+      Stylish Haircuts and Mind-Blowing Makeovers.
+      Discover your beauty with our professional
+      stylists and affordable services.
+    </p>
+
+    <a href="#services">Explore Services</a>
+
+  </div>
+</section>
+
+
+
+<section id="about">
+  <h2>THE PURPLE</h2>
+  <p class="sub">Why people keep coming back.</p>
+  <p>We started Purple with Professional stylists that too in affordable prices and give each work without altering customer preffered styles shown and pinteresty styles of our own .</p>
+</section>
+
+<section id="services">
+  <h2 data-aos="fade-up">Our Services</h2>
+<div class="quote" data-aos="fade-right">
+  <p class="sub">Some of the things we are famous for.</p>
+  <div class="cards">
+  <div data-aos="fade-up">
+    <div class="card"><h3>Bridal makeups</h3><p>Perfect and Stunning bridal makeups in combo with saree draping and hair dressing</p></div>
+  </div>
+  <div data-aos="fade-up" data-aos-delay="150">
+    <div class="card"><h3>Beautiful haircuts</h3><p>Trendy and stylish haircuts for everyone based on their preferences.</p></div>
+  </div>
+  <div data-aos="fade-up" data-aos-delay="300">
+    <div class="card"><h3>Transforming treatments</h3><p>Excellent Pedicures, Manicures and Bleaching</p></div>
+  </div>
+</div>
+</section>
+
+<section id="reviews">
+  <h2 data-aos="zoom-in">What Customers Say</h2>
+  <p class="sub">Real words from real regulars.</p>
+  <div class="quote">"Best makeover I have ever seen, and the staff remembers your name."<b>— Priya, regular since 2020</b></div>
+  <div class="quote">"They have provide trendy haircuts and I Love it very much"<b>— Rahul, freelancer</b></div>
+</section>
+
+<section id="contact">
+  <h2 data-aos="fade-right">Contact Us</h2>
+  <p class="sub">Three ways to reach us — pick what suits you.</p>
+  <div class="cards">
+    <div class="card"><h3>WhatsApp</h3><p>Fastest reply for pre booking .</p><a class="btn-small" href="https://wa.me/919486005072">Chat on WhatsApp</a></div>
+    <div class="card"><h3>Call Us</h3><p>Direct line, 8 AM to 10 PM, all days.</p><a class="btn-small" href="tel:+919486005072">Call Now</a></div>
+    <div class="card"><h3>Visit Us</h3><p>12,New road,Chennai. Walk-ins always welcome.</p></div>
+  </div>
+
+<!-- Contact Form -->
+<div class="contact-form">
+
+  <h3>To prebook your service💜</h3>
+
+  <form
+    action="https://formspree.io/f/xrpkjjoq"
+    method="POST"
+  >
+
+    <label for="name">Your Name</label>
+    <input
+      type="text"
+      id="name"
+      name="name"
+      placeholder="Enter your name"
+      required
+    >
+
+    <label for="email">Your Email</label>
+    <input
+      type="email"
+      id="email"
+      name="email"
+      placeholder="Enter your email"
+      required
+    >
+
+    <label for="phone">Phone Number</label>
+    <input
+      type="tel"
+      id="phone"
+      name="phone"
+      placeholder="Enter your phone number"
+    >
+
+    <label for="service">Choose a Service</label>
+    <select id="service" name="service" required>
+      <option value="">Select a service</option>
+      <option value="Bridal Makeup">Bridal Makeup</option>
+      <option value="Haircut">Haircut</option>
+      <option value="Pedicure">Pedicure</option>
+      <option value="Manicure">Manicure</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <label for="message">Your Message</label>
+    <textarea
+      id="message"
+      name="message"
+      placeholder="Write your message here..."
+      required
+    ></textarea>
+
+    <button type="submit">Send Message 💌</button>
+
+  </form>
+</div>
+
+</section>
+
+<a class="whats-float" href="https://wa.me/919486005072"_blank" rel="noopener" title="Chat on WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<footer>
+  <p>© 2026 Purple salon · 12 New Road, Chennai · +91 9486005072</p>
+  <!-- STUDENT BRANDING LINE — uncomment karo aur apna naam + access key daalo (Showcase priority + 5 XP):
+  <p style="margin-top:8px;font-size:12px">Crafted by <b>[Your Name]</b> · ApnoAI Web Development Intern, October 2026 · <a href="https://apnoai.com">apnoai.com</a> · Verify: apnoai.com/verify?id=[YOUR-ACCESS-KEY]</p>
+  -->
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+  AOS.init({ duration: 800, once: true, offset: 80 });
+</script>
+</body>
+</html>
